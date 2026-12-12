@@ -43,8 +43,9 @@ database via an ODBC application programming interface (API).
     )
 
 Once connected to the database, I tested some codes provided by my
-professor to pull data from the PurpleAir API for a random sensor at a
-random date, to ensure the code behaves as expected (which it does).
+faculty mentor to pull data from the PurpleAir API for a random sensor
+at a random date, to ensure the code behaves as expected (which it
+does).
 
     api_key<-Sys.getenv("API_KEY") #The CLEAR lab's API key, along with my database username and password, have been encoded into environment variables for security purposes.
     sensor_index<-"195173"
@@ -330,13 +331,14 @@ updated all the fields of the table, leaving no missing values.
 
 ## Week 3: shrinking of data table and conceptualizing/designing a script which, when run with a 24 hour trigger, will automatically pull the previous 24 hours of data for relevant sensors
 
-Dr. Whalen informed me that the server currently contains information
-for all PurpleAir sensors on Earth, and we are only interested in
-Chicago area sensors. Therefore, I needed to clean the air\_history and
-sensor\_infomation tables to only include Chicago area sensors.
+My faculty mentor informed me that the server currently contains
+information for all PurpleAir sensors on Earth, and we are only
+interested in Chicago area sensors. Therefore, I needed to clean the
+air\_history and sensor\_infomation tables to only include Chicago area
+sensors.
 
-Dr. Whalen gave me a csv file of metadata for all the Chicago sensors
-(149 total sensors).
+My faculty mentor gave me a csv file of metadata for all the Chicago
+sensors (149 total sensors).
 
     library(tidyverse)
 
@@ -506,10 +508,10 @@ represent all the historical data currently in air\_history.
     new_query<-dbGetQuery(con, "SELECT * FROM trigger_pulls")
     new_query
 
-gAfter making a new ER diagram for the desired database structure and
+After making a new ER diagram for the desired database structure and
 considering the high-level workflow of the script, I wrote the script
 (with some syntactical help from ChatGPT and conceptual help from my
-professor).
+faculty mentor).
 
 This is what the script accomplishes at a high level:
 
@@ -1217,9 +1219,9 @@ dataframe into histroical data and sensor metadata:
 
 Before I could insert the sensor metadata table into the database, I
 needed to create a last\_seen column in the data. As aforementioned,
-last\_seen does not inherently exist on the API, but the professor and I
-desired a last\_seen variable to mirror the schema of the PurpleAir data
-tables as closely as possible.
+last\_seen does not inherently exist on the API, but my faculty mentor
+and I desired a last\_seen variable to mirror the schema of the
+PurpleAir data tables as closely as possible.
 
     last_seen_values<-Airgradient_air_history%>%
     group_by(locationId)%>%
